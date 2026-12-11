@@ -2,7 +2,7 @@
 
 The community home page for Essence and Conjure.
 
-This is a static site using Bootstrap CSS, with no JavaScript or build step.
+This is a static site using Bootstrap CSS, with no build step. Both pages load GoatCounter analytics asynchronously.
 Edit `index.html` for content and `assets/site.css` for local styles.
 Bootstrap 5.3.3 is vendored in `assets/bootstrap.min.css`, with its MIT
 licence in `assets/bootstrap.LICENSE`.
