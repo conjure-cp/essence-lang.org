@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contributors · Essence &amp; Conjure</title>
+  <link rel="stylesheet" href="../assets/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <main class="container py-4 py-sm-5">
+    <header class="mb-4">
+      <a href="../">Essence &amp; Conjure</a>
+      <h1 class="mt-3">Contributors</h1>
+      <p>The people who designed Essence, built Conjure, and contributed to the tools and examples around them.</p>
+    </header>
+    <section class="mb-4" aria-labelledby="core">
+      <h2 id="core">Core team</h2>
+      <ul class="profiles core-team">{{core}}</ul>
+    </section>
+    <section class="mb-4" aria-labelledby="emeritus">
+      <h2 id="emeritus">Emeritus contributors</h2>
+      <ul class="profiles">{{emeritus}}</ul>
+    </section>
+    <section class="mb-4" aria-labelledby="contributors">
+      <h2 id="contributors">Contributors</h2>
+      <p>Contributors are listed alphabetically by surname.</p>
+      <p>If you’ve worked on the language, code, documentation, or teaching materials, we’d love to recognise your contributions on this page. <a href="https://github.com/conjure-cp/essence-lang.org#adding-a-contributor-profile">Add your profile in a pull request</a> and tell us what you worked on.</p>
+      <ul class="profiles">{{contributors}}</ul>
+    </section>
+    <section aria-labelledby="github">
+      <h2 id="github">More contributors on GitHub</h2>
+      <p>This list is generated automatically from GitHub commit credits across the <a href="https://github.com/conjure-cp">conjure-cp organisation</a> and supplemented with known contributors. If you’d like to tell us about your work, <a href="https://github.com/conjure-cp/essence-lang.org#adding-a-contributor-profile">add a short blurb in a pull request</a> and we’ll list your profile above.</p>
+      <ul class="github-credits">{{github}}</ul>
+    </section>
+  </main>
+</body>
+</html>

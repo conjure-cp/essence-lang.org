@@ -35,3 +35,55 @@ a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
+.profiles, .github-credits {
+  list-style: none;
+  padding: 0;
+}
+
+.profiles > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.profiles h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.profiles p {
+  margin: 0.3rem 0 0;
+}
+
+.core-team {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+.core-team > li {
+  background: #f3f6f8;
+  border-top: 2px solid #637e90;
+  border-radius: 0.25rem;
+  padding: 1rem;
+  margin: 0;
+}
+
+.profile-photo {
+  width: 3rem;
+  height: 3rem;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.github-credits {
+  columns: 3 11rem;
+}
+
+.github-credits li {
+  margin: 0;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}

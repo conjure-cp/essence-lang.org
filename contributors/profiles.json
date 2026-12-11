@@ -1,0 +1,24 @@
+{
+  "core": [
+    {"name": "Özgür Akgün", "github": "ozgurakgun", "blurb": "Leads development of Conjure, which translates Essence specifications into constraint models."},
+    {"name": "Ian Gent", "blurb": "Contributed to the research on generating constraint models automatically in Conjure.", "github": "turingfan"},
+    {"name": "Chris Jefferson", "github": "ChrisJefferson", "blurb": "Helped design Essence and was a key contributor to Conjure’s approach to refining a problem specification into alternative models."},
+    {"name": "Ian Miguel", "github": "IanJMiguel", "blurb": "Helped design Essence and was a key contributor to Conjure’s approach to refining a problem specification into alternative models."},
+    {"name": "Peter Nightingale", "github": "pwn1", "blurb": "Developed Savile Row, an advanced model reformulation system that can target multiple solvers. Contributed to Conjure’s automated modelling research."}
+  ],
+  "emeritus": [
+    {"name": "Alan Frisch", "blurb": "Was the lead designer of Essence."}
+  ],
+  "contributors": [
+    {"name": "András Salamon", "github": "ott2", "blurb": "Made significant contributions to Conjure’s documentation."},
+    {"name": "Bilal Syed Hussain", "github": "Bilalh", "blurb": "His PhD explored how to generate problem instances to select effective Conjure models, and how to find bugs in the modelling toolchain by generating and simplifying Essence test cases."},
+    {"name": "Mun See Chang", "github": "Munsee", "blurb": "Worked on symmetry-breaking constraints for abstract structures in Essence, especially for unnamed types."},
+    {"name": "Nguyen Dang", "github": "ndangtt", "blurb": "Worked on generating benchmark instances from Essence specifications to reveal differences between solvers."},
+    {"name": "Joan Espasa Arxer", "surname": "Espasa Arxer", "github": "JoanEspasa", "blurb": "Worked on translating constraint models into SMT and generating benchmark instances for solver comparisons."},
+    {"name": "Ruth Hoffmann", "github": "ruthhoffmann", "blurb": "Studied how people build constraint models and used Essence to model memory consistency."},
+    {"name": "Niklas Dewally", "github": "niklasdewally", "blurb": "Co-authored the ModRef paper on solver-aided loop unrolling in Conjure Oxide."},
+    {"name": "Georgii Skorokhod", "github": "gskorokhod", "blurb": "Contributed to the implementation of representations in Conjure Oxide."},
+    {"name": "Gökberk Koçak", "github": "gokberkkocak", "blurb": "His PhD research focused on dominance programming in Conjure."}
+  ],
+  "additional_github": ["Druid-of-Luhn"]
+}
