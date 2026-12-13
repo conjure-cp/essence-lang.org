@@ -3,8 +3,57 @@
   --bs-body-line-height: 1.65;
 }
 
-main.container {
+main.container,
+.site-banner nav {
   max-width: 48rem;
+}
+
+.site-banner {
+  background: #18374b;
+}
+
+.site-banner nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-block: 1.5rem;
+}
+
+.site-title {
+  color: white;
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  margin: 0;
+}
+
+.team-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.4rem;
+  background: #ffda86;
+  color: #18374b;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.team-link[aria-current] {
+  background: transparent;
+  color: #ffda86;
+  padding-inline: 0;
+}
+
+.site-banner a:hover {
+  text-decoration: underline;
+}
+
+.site-banner a:focus-visible {
+  outline-color: white;
 }
 
 h1 {
