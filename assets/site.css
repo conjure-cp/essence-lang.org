@@ -3,7 +3,8 @@
   --bs-body-line-height: 1.65;
 }
 
-main.container {
+main.container,
+.navbar > .container {
   max-width: 48rem;
 }
 
