@@ -22,6 +22,10 @@ pnpm dev
 Open <http://localhost:3000>. To check the static export, run
 `pnpm build` and then `python3 -m http.server 8000 --directory out`.
 
+Both `pnpm dev` and `pnpm build` run Tutor's `scripts/fetch-conjure.sh` to
+download the latest Conjure Oxide nightly for the Playground. This requires
+`sh`, `curl` and `unzip`.
+
 Next.js compiles the Playground directly from the neighbouring Tutor checkout.
 The `@/` alias in `tsconfig.json` points to Tutor's `src/` directory, and Tailwind
 scans both projects. When upgrading React, Next.js or Tailwind, check the
@@ -31,7 +35,7 @@ versions in both lockfiles.
 
 Choose **GitHub Actions** in **Settings → Pages** and keep `essence-lang.org`
 as the custom domain. The Pages workflow builds from `main` in both repositories
-and publishes `out/` on pushes to this site's `main`, nightly at 03:17 UTC
+and publishes `out/` on pushes to this site's `main`, nightly at 03:00 UTC
 and on manual dispatch.
 
 ## Adding a contributor profile

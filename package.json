@@ -2,8 +2,8 @@
   "name": "essence-lang.org",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build"
+    "dev": "sh ../essence-tutor/scripts/fetch-conjure.sh && next dev",
+    "build": "sh ../essence-tutor/scripts/fetch-conjure.sh && next build"
   },
   "dependencies": {
     "next": "^16.4.3",
