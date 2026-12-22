@@ -68,6 +68,17 @@ def validate(handles):
             raise ValueError(f"Invalid GitHub handle: {handle!r}")
 
 
+def report_changes(old, handles):
+    """The refresh workflow uses this output as the pull request description."""
+    added = set(handles) - set(old)
+    removed = set(old) - set(handles)
+    print("This updates the GitHub credits on the Contributors page using the latest commit data from conjure-cp.")
+    for heading, changes in [("Added", added), ("Removed", removed)]:
+        if changes:
+            names = ", ".join(f"`{name}`" for name in sorted(changes, key=str.lower))
+            print(f"\n**{heading}** {names}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true", help="scan public repositories with gh")
@@ -75,16 +86,15 @@ def main():
     args = parser.parse_args()
     old = json.loads(SNAPSHOT.read_text())
     handles = discover() if args.refresh else old
-    added = sorted(set(handles) - set(old), key=str.lower)
-    if added:
-        print("New GitHub credits:", ", ".join(added))
     validate(handles)
     if args.refresh:
         content = json.dumps(handles, indent=2) + "\n"
-        if args.check and content != SNAPSHOT.read_text():
+        if content == SNAPSHOT.read_text():
+            return
+        report_changes(old, handles)
+        if args.check:
             raise SystemExit("github.json needs updating. Run python3 scripts/contributors.py --refresh")
-        if not args.check:
-            SNAPSHOT.write_text(content)
+        SNAPSHOT.write_text(content)
 
 
 if __name__ == "__main__":

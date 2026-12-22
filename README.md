@@ -67,7 +67,9 @@ archived repositories. This credits PR authors even when GitHub cannot
 link their commits to their account. The scan skips bots and missing accounts.
 For contributions the scan misses, [add a profile](#adding-a-contributor-profile).
 
-CI validates profiles and handles on pushes to main and pull requests. A weekly
-or manually dispatched check also scans GitHub and fails on drift, listing
-new handles in the log. Maintainers can run the refresh command and submit
-the resulting changes for review.
+CI validates profiles and handles on pushes to `main` and on pull requests.
+Every Monday at 06:17 UTC, the **Contributor credits** workflow refreshes
+`contributors/github.json`. You can also run it manually on `main`.
+If the list changes, the workflow opens a PR assigned to `ozgurakgun` or
+updates the existing one. The description lists added and removed handles.
+The changes go live once the PR is merged and the site is rebuilt.
