@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check the committed page against contributor profiles
+      - name: Validate contributor profiles and GitHub handles
         run: python3 scripts/contributors.py --check
       - name: Check for new GitHub contributors
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

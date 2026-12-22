@@ -1,0 +1,67 @@
+name: Publish essence-lang.org
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: essence-lang-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: website
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: conjure-cp/essence-tutor
+          ref: main
+          path: essence-tutor
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: |
+            essence-tutor/pnpm-lock.yaml
+            website/pnpm-lock.yaml
+      - name: Install Tutor dependencies
+        working-directory: essence-tutor
+        run: pnpm install --frozen-lockfile
+      - name: Build the static site
+        working-directory: website
+        run: |
+          python3 scripts/contributors.py --check
+          pnpm install --frozen-lockfile
+          pnpm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: website/out
+
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
