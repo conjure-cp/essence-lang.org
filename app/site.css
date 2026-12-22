@@ -1,0 +1,11 @@
+@import "../../essence-tutor/src/app/globals.css";
+@source "../../essence-tutor/src";
+
+.copy {
+  @apply mx-auto w-full max-w-3xl space-y-6 px-3 py-6 text-neutral-800 leading-relaxed;
+}
+
+.copy h1 { @apply mb-4 text-3xl font-semibold; }
+.copy h2 { @apply mb-3 text-xl font-semibold; }
+.copy p + p { @apply mt-4; }
+.copy a { @apply text-blue-700 underline underline-offset-2 hover:text-blue-900; }
