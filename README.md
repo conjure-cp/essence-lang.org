@@ -60,13 +60,12 @@ The page at `/contributors/` reads the JSON at build time. Edit
 ## Updating GitHub credits
 
 Run `python3 scripts/contributors.py --refresh` with an authenticated GitHub
-CLI and review the changes to `contributors/github.json` and preview the page.
-The scan uses GitHub's commit contributors for every public, non-fork
-repository owned by conjure-cp, including archived repositories. It skips
-accounts GitHub classifies as bots and anonymous commits. Commit attribution
-can miss work such as reviews, issue reports, or contributions under an
-unlinked email address. Use `additional_github` in `profiles.json` for known
-contributors who should appear in the handle list even when the scan misses them.
+CLI, review the changes to `contributors/github.json` and preview the page.
+The scan includes commit contributors and authors of merged pull requests
+across all public, non-fork repositories owned by conjure-cp, including
+archived repositories. This credits PR authors even when GitHub cannot
+link their commits to their account. The scan skips bots and missing accounts.
+For contributions the scan misses, [add a profile](#adding-a-contributor-profile).
 
 CI validates profiles and handles on pushes to main and pull requests. A weekly
 or manually dispatched check also scans GitHub and fails on drift, listing

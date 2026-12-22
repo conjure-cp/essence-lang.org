@@ -10,10 +10,22 @@ DIRECTORY = ROOT / "contributors"
 SNAPSHOT = DIRECTORY / "github.json"
 HANDLE = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}")
 
+# gh api --paginate uses endCursor and pageInfo to fetch every page.
+MERGED_AUTHORS = """
+query($repo: String!, $endCursor: String) {
+  repository(owner: "conjure-cp", name: $repo) {
+    pullRequests(states: MERGED, first: 100, after: $endCursor) {
+      nodes { author { ... on User { login } } }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+}
+"""
 
-def api_lines(endpoint, query):
+
+def api_lines(endpoint, query, *args):
     result = subprocess.run(
-        ["gh", "api", "--paginate", endpoint, "--jq", query],
+        ["gh", "api", "--paginate", endpoint, "--jq", query, *args],
         check=True, stdout=subprocess.PIPE, text=True,
     )
     return result.stdout.splitlines()
@@ -24,9 +36,11 @@ def discover():
                       ".[] | select(.fork == false) | .name")
     handles = {}
     for repo in repos:
-        users = api_lines(f"repos/conjure-cp/{repo}/contributors?per_page=100",
-                          '.[] | select(.type == "User") | .login')
-        handles.update((user.lower(), user) for user in users)
+        contributors = api_lines(f"repos/conjure-cp/{repo}/contributors?per_page=100",
+                                 '.[] | select(.type == "User") | .login')
+        authors = api_lines("graphql", ".data.repository.pullRequests.nodes[].author.login // empty",
+                            "-f", f"query={MERGED_AUTHORS}", "-f", f"repo={repo}")
+        handles.update((user.lower(), user) for user in contributors + authors)
     return [handles[key] for key in sorted(handles)]
 
 
@@ -49,7 +63,7 @@ def validate(handles):
                 if (not re.fullmatch(r"[\w-]+\.(?:png|jpe?g|webp)", photo)
                         or not (ROOT / "public" / "contributors" / "photos" / photo).is_file()):
                     raise ValueError(f"Invalid or missing photo: {photo!r}")
-    for handle in profiles["additional_github"] + handles:
+    for handle in handles:
         if not HANDLE.fullmatch(handle):
             raise ValueError(f"Invalid GitHub handle: {handle!r}")
 
