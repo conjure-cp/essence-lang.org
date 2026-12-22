@@ -19,6 +19,5 @@
     {"name": "Niklas Dewally", "github": "niklasdewally", "blurb": "Co-authored the ModRef paper on solver-aided loop unrolling in Conjure Oxide."},
     {"name": "Georgii Skorokhod", "github": "gskorokhod", "blurb": "Contributed to the implementation of representations in Conjure Oxide."},
     {"name": "Gökberk Koçak", "github": "gokberkkocak", "blurb": "His PhD research focused on dominance programming in Conjure."}
-  ],
-  "additional_github": ["Druid-of-Luhn"]
+  ]
 }

@@ -15,7 +15,6 @@ const profiles: {
   core: Profile[]
   emeritus: Profile[]
   contributors: Profile[]
-  additional_github: string[]
 } = data
 
 function surnameKey({ name, surname, github }: Profile) {
@@ -50,16 +49,13 @@ function Profiles({ people, core = false }: { people: Profile[]; core?: boolean 
 }
 
 function otherHandles() {
-  const credits = new Map<string, string>()
-  for (const handle of [...profiles.additional_github, ...github]) {
-    credits.set(handle.toLowerCase(), handle)
-  }
+  const profiled = new Set<string>()
   for (const person of [...profiles.core, ...profiles.emeritus, ...profiles.contributors]) {
-    if (person.github) credits.delete(person.github.toLowerCase())
+    if (person.github) profiled.add(person.github.toLowerCase())
   }
-  return [...credits.values()].sort((a, b) =>
-    a.localeCompare(b, "en", { sensitivity: "base" })
-  )
+  return github
+    .filter(handle => !profiled.has(handle.toLowerCase()))
+    .sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }))
 }
 
 export default function Contributors() {
@@ -85,7 +81,7 @@ export default function Contributors() {
       </section>
       <section aria-labelledby="github">
         <h2 id="github">More contributors on GitHub</h2>
-        <p className="mb-4">This list is generated automatically from GitHub commit credits across the <a href="https://github.com/conjure-cp">conjure-cp organisation</a> and supplemented with known contributors. If you’d like to tell us about your work, <a href="https://github.com/conjure-cp/essence-lang.org#adding-a-contributor-profile">add a short blurb in a pull request</a> and we’ll list your profile above.</p>
+        <p className="mb-4">This list includes people GitHub credits for commits and people whose pull requests were merged across the <a href="https://github.com/conjure-cp">conjure-cp organisation</a>. If you’d like to tell us about your work, <a href="https://github.com/conjure-cp/essence-lang.org#adding-a-contributor-profile">add a short blurb in a pull request</a> and we’ll list your profile above.</p>
         <ul className="columns-2 gap-5 sm:columns-3">
           {otherHandles().map(handle => <li className="break-inside-avoid wrap-anywhere" key={handle}><GitHubLink handle={handle} /></li>)}
         </ul>
