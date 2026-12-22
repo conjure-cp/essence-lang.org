@@ -30,12 +30,9 @@ versions in both lockfiles.
 ## Hosting
 
 Choose **GitHub Actions** in **Settings → Pages** and keep `essence-lang.org`
-as the custom domain. The Pages workflow publishes `out/` on pushes to
-`main`, nightly at 03:17 UTC and on manual dispatch.
-
-The workflow uses Tutor's `main` by default. To test a particular Playground
-revision, set the website's Actions repository variable `ESSENCE_TUTOR_REF`
-to its full Tutor commit SHA. Remove the variable to resume tracking `main`.
+as the custom domain. The Pages workflow builds from `main` in both repositories
+and publishes `out/` on pushes to this site's `main`, nightly at 03:17 UTC
+and on manual dispatch.
 
 ## Adding a contributor profile
 

@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: conjure-cp/essence-tutor
-          ref: ${{ vars.ESSENCE_TUTOR_REF || 'main' }}
+          ref: main
           path: essence-tutor
           persist-credentials: false
       - uses: pnpm/action-setup@v4
