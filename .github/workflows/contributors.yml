@@ -13,13 +13,40 @@ permissions:
 
 jobs:
   verify:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Validate contributor profiles and GitHub handles
         run: python3 scripts/contributors.py --check
-      - name: Check for new GitHub contributors
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+
+  refresh:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    concurrency: refresh-contributor-credits
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Refresh GitHub credits
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/contributors.py --refresh --check
+        shell: bash
+        run: |
+          python3 scripts/contributors.py --refresh | tee "$RUNNER_TEMP/credits.md"
+      - name: Open or update the contributor credits PR
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          branch: automation/contributor-credits
+          base: main
+          add-paths: contributors/github.json
+          commit-message: "chore: update GitHub contributor credits"
+          title: "chore: update GitHub contributor credits"
+          body-path: ${{ runner.temp }}/credits.md
+          assignees: ozgurakgun
+          draft: false
+          delete-branch: true

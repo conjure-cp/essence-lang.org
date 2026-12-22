@@ -68,7 +68,9 @@ can miss work such as reviews, issue reports, or contributions under an
 unlinked email address. Use `additional_github` in `profiles.json` for known
 contributors who should appear in the handle list even when the scan misses them.
 
-CI validates profiles and handles on pushes to main and pull requests. A weekly
-or manually dispatched check also scans GitHub and fails on drift, listing
-new handles in the log. Maintainers can run the refresh command and submit
-the resulting changes for review.
+CI validates profiles and handles on pushes to `main` and on pull requests.
+Every Monday at 06:17 UTC, the **Contributor credits** workflow refreshes
+`contributors/github.json`. You can also run it manually on `main`.
+If the list changes, the workflow opens a PR assigned to `ozgurakgun` or
+updates the existing one. The description lists added and removed handles.
+The changes go live once the PR is merged and the site is rebuilt.
