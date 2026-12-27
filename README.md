@@ -3,7 +3,11 @@
 The community home page for Essence and Conjure.
 
 The site uses Next.js and Tailwind CSS. Edit `app/page.tsx` for the home
-page and `app/navigation.tsx` for the shared tabs. The Playground uses
+page and `app/navigation.tsx` for the shared tabs. Set `fullWidth` on each
+tab to `true` for a menu that spans the screen (Playground) or `false` to
+match the text width (Home and Contributors).
+
+The Playground uses
 CodeMirror and the runners from [essence-tutor](https://github.com/conjure-cp/essence-tutor).
 The home page links to the [standalone tutorial](https://conjure-cp.github.io/essence-tutor/).
 
