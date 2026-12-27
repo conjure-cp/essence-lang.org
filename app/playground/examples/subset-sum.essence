@@ -1,0 +1,18 @@
+$ just a simple example to illustrate syntax
+$ see https://en.wikipedia.org/wiki/Subset_sum_problem
+
+$ given this set of numbers
+letting nums be {-7, -3, -2, 9000, 5, 8}
+
+$ find a subset of these numbers, let's call it x
+find x : set of int
+
+such that
+  x subsetEq nums,        $ x is a subset of nums
+  sum(x) = 0,             $ numbers in x add up to 0
+  |x| > 0                 $ x isn't the empty set, as that's a trivial solution
+
+$ hint: you can try changing both nums and x to be msets to allow repeated values
+$ something like:
+$ letting nums be mset(-7, -4, 1, 1, 2)
+$ find x : mset of int

@@ -1,0 +1,7 @@
+$ find a number between 1 and 5, inclusive
+find x : int(1..5)
+
+$ its square should be 9
+such that x * x = 9
+
+$ what happens if you change 9 to 10?

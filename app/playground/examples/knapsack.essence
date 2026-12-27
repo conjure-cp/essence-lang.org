@@ -1,0 +1,16 @@
+$ we have five items, each with a weight and a value
+letting weight be [2, 3, 4, 5, 9]
+letting value be [3, 4, 5, 8, 10]
+letting capacity be 10
+
+$ which items should we pack?
+find packed : set of int(1..5)
+
+$ get as much value as possible
+maximising sum([value[i] | i <- packed])
+
+$ the items must fit in the knapsack
+such that
+  sum([weight[i] | i <- packed]) <= capacity
+
+$ try increasing the capacity by 1. Which items would you take now?

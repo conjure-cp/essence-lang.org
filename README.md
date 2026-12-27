@@ -4,7 +4,7 @@ The community home page for Essence and Conjure.
 
 The site uses Next.js and Tailwind CSS. Edit `app/page.tsx` for the home
 page and `app/navigation.tsx` for the shared tabs. The Playground uses
-the editor and runner from [essence-tutor](https://github.com/conjure-cp/essence-tutor).
+CodeMirror and the runners from [essence-tutor](https://github.com/conjure-cp/essence-tutor).
 The home page links to the [standalone tutorial](https://conjure-cp.github.io/essence-tutor/).
 
 ## Preview
@@ -30,6 +30,13 @@ Next.js compiles the Playground directly from the neighbouring Tutor checkout.
 The `@/` alias in `tsconfig.json` points to Tutor's `src/` directory, and Tailwind
 scans both projects. When upgrading React, Next.js or Tailwind, check the
 versions in both lockfiles.
+
+## Playground examples
+
+The examples live in `app/playground/examples/`. Add an `.essence` file and
+register it in `app/playground/page.tsx`. For a model with parameters, add
+a matching `.param` file and pass `true` as the third argument to `example`.
+The first entry is the default. Run parameterised models with the Local runner.
 
 ## Hosting
 

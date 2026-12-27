@@ -1,0 +1,12 @@
+$ a cycle of five vertices, with an extra edge from 1 to 3
+letting edges be relation((1,2), (2,3), (3,4), (4,5), (5,1), (1,3))
+
+$ give each vertex one of three colours
+find colour : function (total) int(1..5) --> int(1..3)
+
+$ the two ends of each edge must have different colours
+such that
+  forAll (u,v) in edges . colour(u) != colour(v)
+
+$ try changing int(1..3) to int(1..2)
+$ can we colour this graph using only two colours?
