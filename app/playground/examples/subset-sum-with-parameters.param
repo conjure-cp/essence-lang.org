@@ -1,0 +1,4 @@
+letting nums be {-7, -3, -2, 9000, 5, 8}
+letting target be 0
+
+$ try changing target to 6

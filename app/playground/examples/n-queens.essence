@@ -1,0 +1,14 @@
+$ place n queens on an n by n chessboard so that none attack each other
+letting n be 8
+
+$ queen(i) is the column of the queen in row i
+$ total gives us a queen in every row
+$ bijective means each column is used exactly once
+find queen : function (total, bijective) int(1..n) --> int(1..n)
+
+such that
+  $ two queens share a diagonal if they are as many columns apart as rows apart
+  forAll i, j : int(1..n), i < j .
+    |queen(i) - queen(j)| != j - i
+
+$ try n = 4, then n = 3

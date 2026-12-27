@@ -1,0 +1,13 @@
+$ the same subset sum problem, with the data in the Parameters tab
+given nums : set of int
+given target : int
+
+$ find a non-empty subset that sums to the target
+find x : set of int
+
+such that
+  x subsetEq nums,
+  sum(x) = target,
+  |x| > 0
+
+$ try changing target in the Parameters tab and running the model again
