@@ -23,6 +23,7 @@ const examples = [
   example("N-Queens", "n-queens"),
   example("Magic square", "magic-square"),
   example("Knapsack", "knapsack"),
+  { label: "Start from scratch", model: "", parameters: "" },
 ]
 
 export default function Playground() {
